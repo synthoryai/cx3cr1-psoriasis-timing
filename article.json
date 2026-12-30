@@ -7,10 +7,10 @@
   "scope": "The run rebuilds the adalimumab arm of the Tufts study. The earlier PSORT-D discovery screen is outside this verification. Week 16 is exploratory and cannot replace week 12.",
   "next": "Compare changes between treatment arms and use a new series sampled at baseline, week 1 and week 12 with interpretable cell-specific measurements.",
   "field": "Psoriasis · Longitudinal transcriptomics",
-  "lead": "A small early increase recurred. The proposed return by week 12 remains untested in the independent series.",
+  "lead": "The week-one CX3CR1 increase recurred on a different assay. Its scale was uncalibrated against the original study, and the independent series had no week-12 measurement.",
   "question": "Earlier work linked CX3CR1 to psoriasis lesions. Does its week-1 increase in PSORT-D recur, followed by a decline and return near baseline by week 12?",
   "method": "We restricted the Tufts trial to adalimumab recipients in GSE85034. The primary score averaged two probes equally on the native normalized array scale for 15 paired donors. Fourteen had exploratory week-16 data.",
-  "results": "In 15 recipients of adalimumab the two-probe mean rose by +0.097 normalized array units at week 1 (95% CI +0.017 to +0.177). Its upper bound was below the +0.35 planning benchmark. Week 12 was unavailable. Both exploratory week-16 composite intervals in 14 people included zero.",
+  "results": "In 15 recipients of adalimumab the two-probe mean rose by +0.097 normalized array units at week 1 (95% CI +0.017 to +0.177). Its upper bound was below the +0.35 planning value carried across platforms without calibration. Week 12 was unavailable. Both exploratory week-16 composite intervals in 14 people included zero.",
   "limit": "The benchmark was carried across scales without calibration. The array cannot establish the RNA-sequencing magnitude. A treated-arm analysis cannot isolate a drug effect. At week 16 one probe met detection in only seven of 14 samples.",
   "checks": "The composite rose in 11 of 15 people, but both probes rose in only seven. Mean probe changes were +0.023 and +0.171. The paired difference was +0.149 (exploratory 95% CI −0.002 to +0.299). Different individual significance results do not prove a probe difference.",
   "refs": [
@@ -71,7 +71,10 @@
         ]
       ],
       "threshold": 0.35,
-      "threshold_label": "Week-1 benchmark"
+      "threshold_label": "Week-1 planning value, uncalibrated across platforms",
+      "threshold_rows": [
+        "estimates/w1_minus_w0/score/mean"
+      ]
     },
     {
       "tab": "Individual probes",

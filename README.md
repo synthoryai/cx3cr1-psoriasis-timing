@@ -1,6 +1,6 @@
 # The first week of CX3CR1 change in psoriasis
 
-A small early increase recurred. The proposed return by week 12 remains untested in the independent series.
+The week-one CX3CR1 increase recurred on a different assay. Its scale was uncalibrated against the original study, and the independent series had no week-12 measurement.
 
 [Interactive article](https://synthoryai.github.io/cx3cr1-psoriasis-timing/) · [Methods and decisions](METHODS.md) · [Full verification runs](https://github.com/synthoryai/cx3cr1-psoriasis-timing/actions/workflows/verify.yml) · [CSV](docs/estimates.csv) · [JSON](docs/evidence.json)
 
@@ -8,7 +8,7 @@ A small early increase recurred. The proposed return by week 12 remains untested
 
 We restricted the Tufts trial to adalimumab recipients in GSE85034. The primary score averaged two probes equally on the native normalized array scale for 15 paired donors. Fourteen had exploratory week-16 data.
 
-In 15 recipients of adalimumab the two-probe mean rose by +0.097 normalized array units at week 1 (95% CI +0.017 to +0.177). Its upper bound was below the +0.35 planning benchmark. Week 12 was unavailable. Both exploratory week-16 composite intervals in 14 people included zero.
+In 15 recipients of adalimumab the two-probe mean rose by +0.097 normalized array units at week 1 (95% CI +0.017 to +0.177). Its upper bound was below the +0.35 planning value carried across platforms without calibration. Week 12 was unavailable. Both exploratory week-16 composite intervals in 14 people included zero.
 
 The benchmark was carried across scales without calibration. The array cannot establish the RNA-sequencing magnitude. A treated-arm analysis cannot isolate a drug effect. At week 16 one probe met detection in only seven of 14 samples.
 

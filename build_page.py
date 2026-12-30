@@ -37,6 +37,11 @@ def flatten(data, prefix=""):
 def panel(data, figure, i):
     fmt = lambda x: f"{x:.{figure['digits']}f}".replace("-", "−")
     threshold = figure.get("threshold")
+    # Key the reference by estimate path, independently of display order.
+    allowed = {r[1] for r in figure["rows"]}
+    applies = set(figure.get("threshold_rows", allowed))
+    if not applies or not applies <= allowed:
+        raise ValueError("Unknown or missing reference row")
     points = [0]
     if threshold is not None:
         points.append(threshold)
@@ -45,7 +50,7 @@ def panel(data, figure, i):
         vals = [value(data,p) for p in paths]
         if len(vals) not in (1,3) or (len(vals)==3 and not vals[1]<=vals[0]<=vals[2]):
             raise ValueError("Invalid interval")
-        rows.append((escape(label),vals))
+        rows.append((escape(label),vals,paths[0]))
         points.extend(vals)
     a,b = min(points),max(points)
     span = (b-a) or 1
@@ -56,13 +61,13 @@ def panel(data, figure, i):
         return f"left:{pos(l):.5f}%;width:{pos(h)-pos(l):.5f}%"
     html = [f'<section id="figure{i}" class="panel" aria-labelledby="heading{i}"><h3 id="heading{i}">{escape(figure["title"])}</h3>',
             f'<p class="caption">{escape(figure["caption"])}</p>']
-    for label, vals in rows:
+    for label, vals, path in rows:
         x=vals[0]
         readout=fmt(x)
         if len(vals)==3:
             readout+=f' <span>({fmt(vals[1])} to {fmt(vals[2])})</span>'
         chart=f'<i class="zero" style="left:{pos(0):.5f}%"></i>'
-        if threshold is not None:
+        if threshold is not None and path in applies:
             chart+=f'<i class="target" style="left:{pos(threshold):.5f}%"></i>'
         if len(vals)==3:
             chart+=f'<i class="interval" style="{spanbar(*vals[1:])}"></i>'
@@ -72,7 +77,7 @@ def panel(data, figure, i):
         html.append(f'<div class="row"><div class="lab">{label}</div><div class="track" aria-hidden="true">{chart}</div><div class="val">{readout}</div></div>')
     html.append(f'<div class="axis" aria-hidden="true"><span>{fmt(a)}</span><span>{escape(figure["axis"])}</span><span>{fmt(b)}</span></div>')
     if threshold is not None:
-        html.append(f'<p class="key">Dashed line · {escape(figure["threshold_label"])} {fmt(threshold)}</p>')
+        html.append(f'<p class="key">Dashed line · {escape(figure["threshold_label"])} · {threshold:+.2f}</p>')
     html.append('</section>')
     return "".join(html)
 
@@ -98,10 +103,12 @@ def export(data, folder, receipt=None):
     if receipt:
         commit=receipt["commit"]
         source=repo+"/tree/"+commit if commit!="unknown" else repo
+        revision = (f'<a href="{source}">{commit[:12]}</a>' if receipt["run"]
+                    else f'<code>{escape(commit[:12])}</code>')
         label=escape(receipt["execution"])+" · "+escape(receipt["system"])+" · Python "+escape(receipt["python"])
         run=f'<a href="{escape(receipt["run"])}">Exact execution</a>' if receipt["run"] else ""
         evidence=f"""<aside><b>✓ Computationally reproduced</b> · {receipt['matched_fields']} scalar fields matched
-        <p>{label} · <a href="{source}">{commit[:12]}</a> {'with local changes' if receipt['modified'] else ''} {run}</p>
+        <p>{label} · {revision} {'with local changes' if receipt['modified'] else ''} {run}</p>
         <a href="verification.json">Verification receipt</a> · <a href="{site}">Published article</a></aside>"""
         where="Recalculated report"
     else:
@@ -112,7 +119,13 @@ def export(data, folder, receipt=None):
     css=(ROOT/"article.css").read_text(encoding="utf8")
     js=(ROOT/"controls.js").read_text(encoding="utf8")
     page=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{get("title")} · Synthory</title><meta name="description" content="{get("lead")}"><style>{css}</style></head>
+<title>{get("title")} · Synthory</title><meta name="description" content="{get("lead")}">
+<meta property="og:title" content="{get("title")} · Synthory">
+<meta property="og:description" content="{get("lead")}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{get("title")} · Synthory">
+<meta name="twitter:description" content="{get("lead")}">
+<style>{css}</style></head>
 <body><header><nav><strong>Synthory</strong><span>Research / {where}</span><a href="{repo}">GitHub ↗</a></nav>
 <div class="hero"><small>{get("field")}</small><h1>{get("title")}</h1><p>{get("lead")}</p></div></header>
 <main>

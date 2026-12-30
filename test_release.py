@@ -80,3 +80,23 @@ class CheckRelease(unittest.TestCase):
             self.assertEqual(len(set(url for _,url in self.meta["refs"])),len(self.meta["refs"]))
             for i in range(len(self.meta["figures"])):
                 self.assertEqual(page.count(f'id="figure{i}"'),1)
+
+    def test_decision_markers(self):
+        from build_page import panel
+        import re
+        def tracks(fig):
+            rendered = panel(self.expected, fig, 0)
+            return re.findall(r'<div class="track" aria-hidden="true">(.*?)</div>', rendered)
+
+        figure = self.meta['figures'][0]
+        rows = tracks(figure)
+        counts = [row.count('class="target"') for row in rows]
+        self.assertEqual(counts, [1, 0, 0])
+        self.assertEqual([row.count('class="target"') for row in tracks(
+            dict(figure, rows=list(reversed(figure["rows"]))))], counts[::-1])
+        with self.assertRaises(ValueError):
+            tracks(dict(figure, threshold_rows=["missing"]))
+        self.assertEqual(sum(counts), 1)
+        self.assertEqual(figure["threshold"], 0.35)
+        self.assertIn("Week-1 planning value, uncalibrated across platforms", panel(self.expected, figure, 0))
+        self.assertNotIn('class="target"', panel(self.expected, self.meta["figures"][1], 1))
