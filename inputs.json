@@ -1,0 +1,12 @@
+{
+  "GSE85034_family.soft.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE85nnn/GSE85034/soft/GSE85034_family.soft.gz",
+    "bytes": 91301854,
+    "sha256": "39a4d703fbd0e08dc1f6acd8ac4bd3f1cc8b9f965bc366e9c70911e72662550c"
+  },
+  "GPL10558.annot.gz": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10558/annot/GPL10558.annot.gz",
+    "bytes": 7290886,
+    "sha256": "c914fdbe1130906ce3b9c97f5a75280591c89c617c168fb687c641f683e76b45"
+  }
+}

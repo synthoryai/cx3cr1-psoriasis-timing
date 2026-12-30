@@ -1,0 +1,100 @@
+{
+  "repo": "cx3cr1-psoriasis-timing",
+  "title": "The first week of CX3CR1 change in psoriasis",
+  "units": "15 early pairs · 14 complete triplets",
+  "level": "Processed-data reproduction",
+  "source": "GSE85034 sample measurements, detection data and metadata",
+  "scope": "The run rebuilds the adalimumab arm of the Tufts study. The earlier PSORT-D discovery screen is outside this verification. Week 16 is exploratory and cannot replace week 12.",
+  "next": "Compare changes between treatment arms and use a new series sampled at baseline, week 1 and week 12 with interpretable cell-specific measurements.",
+  "field": "Psoriasis · Longitudinal transcriptomics",
+  "lead": "A small early increase recurred. The proposed return by week 12 remains untested in the independent series.",
+  "question": "Earlier work linked CX3CR1 to psoriasis lesions. Does its week-1 increase in PSORT-D recur, followed by a decline and return near baseline by week 12?",
+  "method": "We restricted the Tufts trial to adalimumab recipients in GSE85034. The primary score averaged two probes equally on the native normalized array scale for 15 paired donors. Fourteen had exploratory week-16 data.",
+  "results": "In 15 recipients of adalimumab the two-probe mean rose by +0.097 normalized array units at week 1 (95% CI +0.017 to +0.177). Its upper bound was below the +0.35 planning benchmark. Week 12 was unavailable. Both exploratory week-16 composite intervals in 14 people included zero.",
+  "limit": "The benchmark was carried across scales without calibration. The array cannot establish the RNA-sequencing magnitude. A treated-arm analysis cannot isolate a drug effect. At week 16 one probe met detection in only seven of 14 samples.",
+  "checks": "The composite rose in 11 of 15 people, but both probes rose in only seven. Mean probe changes were +0.023 and +0.171. The paired difference was +0.149 (exploratory 95% CI −0.002 to +0.299). Different individual significance results do not prove a probe difference.",
+  "refs": [
+    [
+      "Prior evidence for CX3CR1 in psoriasis lesions",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5179238/"
+    ],
+    [
+      "PSORT · serial biopsies and adalimumab treatment",
+      "https://www.nature.com/articles/s43856-025-01325-4"
+    ],
+    [
+      "E-MTAB-14509 · PSORT discovery series",
+      "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-14509"
+    ],
+    [
+      "Tufts · adalimumab and methotrexate trial",
+      "https://pubmed.ncbi.nlm.nih.gov/25946554/"
+    ],
+    [
+      "Trial array study · biopsy timing and expression profiles",
+      "https://pubmed.ncbi.nlm.nih.gov/27667537/"
+    ],
+    [
+      "GSE85034 · Tufts trial · array deposit and sampling visits",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE85034"
+    ],
+    [
+      "GPL10558 · Illumina HumanHT-12 v4 · probe identifiers",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL10558"
+    ]
+  ],
+  "figures": [
+    {
+      "tab": "Time course",
+      "title": "CX3CR1 two-probe average",
+      "caption": "Within-person contrasts with 95% paired t intervals. Week 1 was primary. Both week-16 comparisons are exploratory. The benchmark applies only to the first row.",
+      "axis": "Array units",
+      "digits": 3,
+      "rows": [
+        [
+          "Week 1 − baseline · 15",
+          "estimates/w1_minus_w0/score/mean",
+          "estimates/w1_minus_w0/score/ci95/0",
+          "estimates/w1_minus_w0/score/ci95/1"
+        ],
+        [
+          "Week 16 − week 1 · 14",
+          "estimates/w16_minus_w1/score/mean",
+          "estimates/w16_minus_w1/score/ci95/0",
+          "estimates/w16_minus_w1/score/ci95/1"
+        ],
+        [
+          "Week 16 − baseline · 14",
+          "estimates/w16_minus_w0/score/mean",
+          "estimates/w16_minus_w0/score/ci95/0",
+          "estimates/w16_minus_w0/score/ci95/1"
+        ]
+      ],
+      "threshold": 0.35,
+      "threshold_label": "Week-1 benchmark"
+    },
+    {
+      "tab": "Individual probes",
+      "title": "Week 1 compared with baseline",
+      "caption": "Two probes measured in the same 15 participants. Pointwise 95% paired t intervals, shown as sensitivity checks.",
+      "axis": "Array units",
+      "digits": 3,
+      "rows": [
+        [
+          "ILMN_1745788",
+          "estimates/w1_minus_w0/per_probe/ILMN_1745788/mean",
+          "estimates/w1_minus_w0/per_probe/ILMN_1745788/ci95/0",
+          "estimates/w1_minus_w0/per_probe/ILMN_1745788/ci95/1"
+        ],
+        [
+          "ILMN_2088437",
+          "estimates/w1_minus_w0/per_probe/ILMN_2088437/mean",
+          "estimates/w1_minus_w0/per_probe/ILMN_2088437/ci95/0",
+          "estimates/w1_minus_w0/per_probe/ILMN_2088437/ci95/1"
+        ]
+      ]
+    }
+  ],
+  "absolute": 1e-10,
+  "relative": 0
+}
